@@ -8,7 +8,8 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 
-EXERCISES_DIR = Path(__file__).resolve().parents[2]
+STARTER_DIR = Path(__file__).resolve().parent
+EXERCISES_DIR = STARTER_DIR.parents[1]
 sys.path.insert(0, str(EXERCISES_DIR))
 
 from _solution_support.database import Database, DatabaseError
@@ -146,13 +147,14 @@ class EquipmentWindow:
 
 
 def main():
-    local_config = EXERCISES_DIR.parent / "db.local.cnf"
+    config_paths = (EXERCISES_DIR.parent / "db.local.cnf", STARTER_DIR / "db.local.cnf")
+    local_config = next((path for path in config_paths if path.is_file()), None)
     parser = argparse.ArgumentParser(description="훈련실 비품 관리 실습 앱")
     parser.add_argument("--init", action="store_true", help="실습 DB와 CSV 시작 데이터 준비")
     parser.add_argument(
         "--defaults-file",
-        default=local_config if local_config.is_file() else None,
-        help="MariaDB [client] 접속 설정 파일 (기본: 저장소 루트의 db.local.cnf, 있으면 사용)",
+        default=local_config,
+        help="MariaDB [client] 접속 설정 파일 (기본 탐색 순서: 저장소 루트, starter)",
     )
     parser.add_argument("--client", default="mariadb", help="MariaDB 명령줄 클라이언트 실행 파일")
     args = parser.parse_args()

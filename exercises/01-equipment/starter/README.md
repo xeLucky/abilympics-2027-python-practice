@@ -1,14 +1,29 @@
 # 훈련실 비품 관리 실습 코드
 
-MariaDB 서버를 켜고, 저장소 루트에서 아래 명령을 실행합니다. `starter` 폴더로 이동한 뒤 `--init`을 한 번 실행해 테이블과 시작 데이터를 준비하고, 평소에는 `python3 app.py`로 실습 창을 엽니다.
+MariaDB 서버를 켜고, 저장소 루트에서 `starter` 폴더로 이동합니다.
 
 ```sh
 cd exercises/01-equipment/starter
+```
+
+새 컴퓨터에서 설정 파일이 필요하면 [db.local.cnf.example](db.local.cnf.example)을 같은 폴더에 `db.local.cnf`라는 이름으로 복사하고 실제 계정명과 비밀번호를 입력하세요.
+
+```sh
+cp db.local.cnf.example db.local.cnf
+```
+
+Windows PowerShell에서는 `Copy-Item db.local.cnf.example db.local.cnf`를 사용합니다. 실제 접속 정보가 들어가는 `db.local.cnf`는 Git에서 제외됩니다.
+
+`--init`을 한 번 실행해 테이블과 시작 데이터를 준비하고, 평소에는 `python3 app.py`로 실습 창을 엽니다.
+
+```sh
 python3 app.py --init
 python3 app.py
 ```
 
-앱은 현재 터미널 위치와 관계없이 저장소 루트의 `db.local.cnf`를 찾습니다. 파일이 없으면 MariaDB 클라이언트의 기본 설정을 사용합니다. 다른 설정 파일은 `--defaults-file "설정 파일 경로"`로 지정할 수 있습니다. 클라이언트가 PATH에 없으면 `--client "실행 파일 경로"`를 사용하세요. [오프라인 환경 설정](../../../docs/offline-setup.md)
+앱은 저장소 루트의 `db.local.cnf`를 먼저 찾고, 거기에 없으면 `starter/db.local.cnf`를 찾습니다. 두 곳 모두에 파일이 없으면 MariaDB 클라이언트의 기본 설정을 사용합니다.
+
+특정 파일을 쓰려면 `--defaults-file "설정 파일 경로"`를 지정하세요. 클라이언트가 PATH에 없으면 `--client "실행 파일 경로"`를 사용하세요. [오프라인 환경 설정](../../../docs/offline-setup.md)
 
 ## DB와 CSV
 
