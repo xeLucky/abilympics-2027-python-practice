@@ -21,7 +21,7 @@ python3 app.py --init
 python3 app.py
 ```
 
-앱은 저장소 루트의 `db.local.cnf`를 먼저 찾고, 거기에 없으면 `starter/db.local.cnf`를 찾습니다. 두 곳 모두에 파일이 없으면 MariaDB 클라이언트의 기본 설정을 사용합니다.
+앱은 실행 위치와 관계없이 `app.py` 옆의 `db.conf`를 먼저 사용합니다. 없으면 저장소 루트와 starter의 `db.local.cnf`를 차례로 찾고, 모두 없으면 MariaDB 클라이언트의 기본 설정을 사용합니다.
 
 특정 파일을 쓰려면 `--defaults-file "설정 파일 경로"`를 지정하세요. 클라이언트가 PATH에 없으면 `--client "실행 파일 경로"`를 사용하세요. [오프라인 환경 설정](../../../docs/offline-setup.md)
 

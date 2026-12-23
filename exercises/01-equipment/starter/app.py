@@ -147,14 +147,14 @@ class EquipmentWindow:
 
 
 def main():
-    config_paths = (EXERCISES_DIR.parent / "db.local.cnf", STARTER_DIR / "db.local.cnf")
+    config_paths = (STARTER_DIR / "db.conf", EXERCISES_DIR.parent / "db.local.cnf", STARTER_DIR / "db.local.cnf")
     local_config = next((path for path in config_paths if path.is_file()), None)
     parser = argparse.ArgumentParser(description="훈련실 비품 관리 실습 앱")
     parser.add_argument("--init", action="store_true", help="실습 DB와 CSV 시작 데이터 준비")
     parser.add_argument(
         "--defaults-file",
         default=local_config,
-        help="MariaDB [client] 접속 설정 파일 (기본 탐색 순서: 저장소 루트, starter)",
+        help="MariaDB [client] 접속 설정 파일 (기본: app.py 옆 db.conf 우선)",
     )
     parser.add_argument("--client", default="mariadb", help="MariaDB 명령줄 클라이언트 실행 파일")
     args = parser.parse_args()
