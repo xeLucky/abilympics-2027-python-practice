@@ -1,0 +1,70 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1번 직접 연습 (빈 파일)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/practice/01-equipment/app.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PATH": "C:\\Program Files\\MariaDB 11.4\\bin;${env:PATH}",
+                "PYTHONUTF8": "1"
+            }
+        },
+        {
+            "name": "1번 비품 관리",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/연습문제/01_비품관리/실습/app.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PATH": "C:\\Program Files\\MariaDB 11.4\\bin;${env:PATH}",
+                "PYTHONUTF8": "1"
+            }
+        },
+        {
+            "name": "2번 분실물 관리 · 정답 (완성 화면)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/연습문제/02_분실물접수/정답/app.py",
+            "cwd": "${workspaceFolder}/연습문제/02_분실물접수/정답",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PATH": "C:\\Program Files\\MariaDB 11.4\\bin;${env:PATH}",
+                "PYTHONUTF8": "1"
+            }
+        },
+        {
+            "name": "2번 분실물 관리 · 실습",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/연습문제/02_분실물접수/실습/app.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PATH": "C:\\Program Files\\MariaDB 11.4\\bin;${env:PATH}",
+                "PYTHONUTF8": "1"
+            }
+        },
+        {
+            "name": "3번 주문·재고 관리",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/연습문제/03_주문재고관리/실습/app.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PATH": "C:\\Program Files\\MariaDB 11.4\\bin;${env:PATH}",
+                "PYTHONUTF8": "1"
+            }
+        }
+    ]
+}

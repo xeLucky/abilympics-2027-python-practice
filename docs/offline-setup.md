@@ -27,8 +27,8 @@ password="비밀번호"
 저장소 루트에서 1번 정답을 실행하는 예입니다.
 
 ~~~sh
-python3 exercises/01-equipment/solution/app.py --init --defaults-file db.local.cnf
-python3 exercises/01-equipment/solution/app.py --defaults-file db.local.cnf
+python3 연습문제/01_비품관리/정답/app.py --init --defaults-file db.local.cnf
+python3 연습문제/01_비품관리/정답/app.py --defaults-file db.local.cnf
 ~~~
 
 기본 MariaDB 접속 설정을 사용하면 --defaults-file과 그 뒤의 파일명을 생략합니다. --init은 스키마를 적용하고 빠진 시작 행을 추가하며, 기존 행의 값은 유지합니다. 실습용 DB 이름은 각 문제지에서 확인할 수 있습니다.

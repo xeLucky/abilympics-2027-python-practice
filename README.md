@@ -4,9 +4,9 @@ Python · Tkinter · MariaDB로 CRUD를 연습하는 세 문제입니다. 제한
 
 | 순서 | 문제지 | 제한 시간 | 핵심 과제 |
 | --- | --- | ---: | --- |
-| 1 | [훈련실 비품 관리](exercises/01-equipment/problem.md) | 75분 | 단일 테이블 CRUD, 입력 검증, 검색과 필터 |
-| 2 | [행사장 분실물 접수](exercises/02-lost-found/problem.md) | 100분 | 외래 키, JOIN, 날짜 검증, 복합 조회 |
-| 3 | [행사 기념품 주문·재고 관리](exercises/03-orders/problem.md) | 140분 | 주문과 재고의 원자성, 변경과 취소, CSV |
+| 1 | [훈련실 비품 관리](연습문제/01_비품관리/문제지.md) | 75분 | 단일 테이블 CRUD, 입력 검증, 검색과 필터 |
+| 2 | [행사장 분실물 접수](연습문제/02_분실물접수/문제/README.md) | 180분 | 직원 인증, 화면 전환, 현황판, 접수·반환 관리 |
+| 3 | [행사 기념품 주문·재고 관리](연습문제/03_주문재고관리/문제지.md) | 140분 | 주문과 재고의 원자성, 변경과 취소, CSV |
 
 ## 1. 저장소 클론과 Python 확인
 
@@ -43,15 +43,15 @@ password="MariaDB_비밀번호"
 
 ## 3. 블라인드 실습
 
-1. 표에서 문제를 고르고 `problem.md`의 요구사항과 `data/`의 시작 CSV를 읽습니다.
-2. 저장소 루트에서 시작 화면을 엽니다. 아래는 1번 예시입니다. 2번과 3번은 경로의 `01-equipment`를 `02-lost-found` 또는 `03-orders`로 바꾸세요.
+1. 표에서 문제지를 열고 요구사항과 연결된 시작 CSV를 읽습니다.
+2. 저장소 루트에서 시작 화면을 엽니다. 아래는 1번 예시입니다. 2번은 [실습 안내](연습문제/02_분실물접수/실습/README.md)를 참고하고, 3번은 경로의 `01_비품관리`를 `03_주문재고관리`로 바꾸세요.
 
    ```sh
-   python3 exercises/01-equipment/starter/app.py
+   python3 연습문제/01_비품관리/실습/app.py
    ```
 
-3. 타이머를 시작하고 `starter/app.py`에 기능을 구현합니다. 실습 DB 이름은 문제지에서 권장하는 `attempt_` 이름을 사용하세요.
-4. 시간이 끝나면 문제지의 인수 사례를 실행하고 `rubric.md`로 채점합니다. 실패한 사례의 입력·기대 결과·실제 결과를 기록한 뒤 정답과 비교합니다.
+3. 타이머를 시작하고 `실습/app.py`에 기능을 구현합니다. 실습 DB 이름은 문제지에서 권장하는 `attempt_` 이름을 사용하세요.
+4. 시간이 끝나면 문제지의 인수 사례를 실행하고 `채점표.md`로 채점합니다. 실패한 사례의 입력·기대 결과·실제 결과를 기록한 뒤 정답과 비교합니다.
 
 ## 4. 정답 화면 실행
 
@@ -62,26 +62,26 @@ MariaDB 서버를 켜고, 저장소 루트에서 원하는 문제의 두 줄을 
 
 ```sh
 # 1번 · 훈련실 비품 관리
-python3 exercises/01-equipment/solution/app.py --init --defaults-file db.local.cnf
-python3 exercises/01-equipment/solution/app.py --defaults-file db.local.cnf
+python3 연습문제/01_비품관리/정답/app.py --init --defaults-file db.local.cnf
+python3 연습문제/01_비품관리/정답/app.py --defaults-file db.local.cnf
 
 # 2번 · 행사장 분실물 접수
-python3 exercises/02-lost-found/solution/app.py --init --defaults-file db.local.cnf
-python3 exercises/02-lost-found/solution/app.py --defaults-file db.local.cnf
+python3 연습문제/02_분실물접수/정답/app.py --init
+python3 연습문제/02_분실물접수/정답/app.py
 
 # 3번 · 행사 기념품 주문·재고 관리
-python3 exercises/03-orders/solution/app.py --init --defaults-file db.local.cnf
-python3 exercises/03-orders/solution/app.py --defaults-file db.local.cnf
+python3 연습문제/03_주문재고관리/정답/app.py --init --defaults-file db.local.cnf
+python3 연습문제/03_주문재고관리/정답/app.py --defaults-file db.local.cnf
 ```
 
 - 기본 접속을 사용한다면 두 명령에서 `--defaults-file db.local.cnf`를 생략하세요.
 - `mariadb --version`은 실행되는데 DB 연결 오류가 나면 서버 실행 상태와 `db.local.cnf`의 접속 정보를 확인하세요.
 - 앱에서 **MariaDB 클라이언트를 찾을 수 없습니다**가 나오고 클라이언트가 PATH에 없다면, 설치된 `mariadb` 또는 `mariadb.exe`의 전체 경로를 두 명령 모두에 `--client "실행 파일 전체 경로"`로 지정하세요.
 
-- [1번 비품 관리 정답](exercises/01-equipment/solution/README.md)
-- [2번 분실물 접수 정답](exercises/02-lost-found/solution/README.md)
-- [3번 주문·재고 정답](exercises/03-orders/solution/README.md)
+- [1번 비품 관리 정답](연습문제/01_비품관리/정답/README.md)
+- [2번 분실물 접수 정답](연습문제/02_분실물접수/정답/README.md)
+- [3번 주문·재고 정답](연습문제/03_주문재고관리/정답/README.md)
 
-세 정답은 exercises/_solution_support의 MariaDB 연결과 공통 UI 코드를 사용합니다. 정답을 실행할 때 저장소의 디렉터리 구조를 유지합니다.
+2번은 [실습](연습문제/02_분실물접수/실습/README.md)과 정답 폴더에서 각각 독립적으로 실행합니다. 1번과 3번 정답은 연습문제/_solution_support의 MariaDB 연결과 공통 UI 코드를 사용합니다. 정답을 실행할 때 저장소의 디렉터리 구조를 유지합니다.
 
 </details>

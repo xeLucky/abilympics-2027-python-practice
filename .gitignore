@@ -3,4 +3,4 @@
 __pycache__/
 *.py[cod]
 db.local.cnf
-/exercises/01-equipment/starter/db.conf
+/연습문제/01_비품관리/실습/db.conf
